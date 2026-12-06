@@ -1,0 +1,25 @@
+name: Sprint and verbal real-browser checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public-site/xingce-verbal/**'
+      - 'public-site/sprint/**'
+      - 'scripts/check-sprint-browser.cjs'
+      - '.github/workflows/sprint-browser-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: npm install --prefix "$RUNNER_TEMP/browser-tests" playwright
+      - name: Test actual site files in Google Chrome
+        run: NODE_PATH="$RUNNER_TEMP/browser-tests/node_modules" node scripts/check-sprint-browser.cjs
