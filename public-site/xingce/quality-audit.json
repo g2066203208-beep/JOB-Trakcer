@@ -36,8 +36,8 @@
   "pending": [],
   "limitations": "解析状态是自动筛查与部分人工重算，不代表全部原题逐页核对。",
   "counts": {
-    "精讲": 71,
-    "教材解析整理": 168
+    "精讲": 93,
+    "教材解析整理": 146
   },
   "manualRewrites": [
     "hh-c1-1",
@@ -75,7 +75,29 @@
     "hh-set3-1",
     "hh-set4-19",
     "hh-set16-11",
-    "hh-set16-20"
+    "hh-set16-20",
+    "hh-set8-1",
+    "hh-set8-2",
+    "hh-set8-3",
+    "hh-set8-4",
+    "hh-set8-5",
+    "hh-set8-11",
+    "hh-set8-12",
+    "hh-set8-13",
+    "hh-set8-15",
+    "hh-set9-1",
+    "hh-set9-2",
+    "hh-set9-4",
+    "hh-set9-6",
+    "hh-set9-7",
+    "hh-set9-8",
+    "hh-set9-10",
+    "hh-set9-11",
+    "hh-set9-13",
+    "hh-set9-14",
+    "hh-set9-15",
+    "hh-set9-17",
+    "hh-set9-19"
   ],
   "optionMetadataRemoved": [
     "hh-set11-5",
