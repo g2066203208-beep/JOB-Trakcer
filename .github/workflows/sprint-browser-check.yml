@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
     paths:
+      - 'public-site/index.html'
+      - 'public-site/study-*'
+      - 'public-site/xingce/**'
+      - 'public-site/cet6/**'
       - 'public-site/xingce-verbal/**'
       - 'public-site/sprint/**'
       - 'scripts/check-sprint-browser.cjs'
@@ -23,3 +27,10 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/browser-tests" playwright
       - name: Test actual site files in Google Chrome
         run: NODE_PATH="$RUNNER_TEMP/browser-tests/node_modules" node scripts/check-sprint-browser.cjs
+
+      - name: Store study house screenshots
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-house-screenshots
+          path: study-house-*.png
