@@ -1,2 +1,126 @@
 :root{--bg:#f5f5ef;--paper:#fff;--ink:#263a30;--muted:#718077;--line:#e1e7de;--green:#285c49;--teal:#285c49;--pale:#e9f1e7;--soft:#e9f1e7;--navy:#285c49}body{background:#f5f5ef;color:#263a30;font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}body a{color:#285c49}body .primary,body button.primary{background:#285c49;border-color:#285c49;color:#fff}body .primary:hover,body button.primary:hover{background:#1e4738}body button,body select,body textarea{border-color:#dce5db;border-radius:10px}body button:focus-visible,body select:focus-visible,body textarea:focus-visible{outline:3px solid #8fbea0;outline-offset:2px}body .panel,body .stat,body main>section:not(.hero){border-color:#e1e7de;border-radius:16px;box-shadow:0 5px 20px #273e2b07}body .hero{background:#e6eee2;color:#263a30;border:1px solid #dbe7d9;border-radius:18px}body .hero p,body .hero small,body .hero .eyebrow{color:#607568}body .hero .primary{background:#285c49;color:white}body .tag{background:#e9f1e7;color:#41684e}body progress{accent-color:#285c49}body .logo{background:#285c49}.study-return{display:flex;align-items:center;justify-content:space-between;padding:11px 17px;background:#fff;border-bottom:1px solid #e1e7de;font-size:13px;font-weight:700;color:#285c49}.study-return small{font-weight:400;color:#718077}.study-embedded .study-return,.study-embedded .legacy-crosslink,.study-embedded .legacy-room-nav{display:none!important}.study-embedded main{padding-top:16px!important}.study-embedded .shell{padding-top:16px!important}.study-embedded .hero{padding:15px 20px!important}.study-embedded .hero h1{font-size:24px!important}.study-embedded .hero h2{font-size:22px!important}.study-embedded .hero .eyebrow{font-size:11px!important}.study-embedded .sprint-crosslinks{display:none!important}.study-embedded #home .room-intro{margin-bottom:15px;color:#718077}.study-embedded .top .brand h1{font-size:20px}.study-embedded .top .brand .logo{width:36px;height:36px;font-size:18px}.study-embedded .top .actions{margin-top:0}.study-embedded .top{margin-bottom:12px}.study-embedded .question,.study-embedded .passage{line-height:1.9}.study-embedded .opt{min-height:48px}.study-embedded .muted{color:#718077}.study-embedded .focus-mode .hero{display:none}.study-embedded .sprint-home-links{display:none!important}@media(max-width:600px){.study-embedded main{padding:10px!important}.study-embedded .shell{padding:10px!important}.study-embedded .hero{padding:12px!important}.study-embedded .hero h1{font-size:21px!important}.study-embedded .hero h2{font-size:20px!important}.study-embedded .top .brand small{font-size:11px}.study-embedded .top .actions button{font-size:12px;padding:7px 9px}.study-embedded .top .brand{gap:7px}.study-embedded .top .brand .logo{width:31px;height:31px}.study-embedded .top .brand h1{font-size:18px}.study-embedded .panel{padding:12px!important}}
 .study-embedded [hidden]{display:none!important}.study-embedded .sprint-home-links{display:none!important}.study-embedded .top .brand small{color:#718077}.study-embedded .hero .primary{font-weight:700}.study-embedded .side .note a{font-weight:650}.study-embedded .question-head{background:#edf2e9}.study-embedded .ex-step{background:#f6f8f3}.study-embedded .table-scroll.structured{background:#fff}.study-embedded .metric strong{color:#285c49}
+
+
+/* Study House shared interior design system v2. Scoped to the learning rooms. */
+body.study-learning {
+  --study-paper:#fff;--study-canvas:#f5f5ef;--study-ink:#263a30;--study-muted:#596d60;
+  --study-line:#dce5d9;--study-accent:#285c49;--study-tint:#e9f1e7;
+  --study-correct:#176443;--study-correct-bg:#e4f3e8;--study-wrong:#9b3534;--study-wrong-bg:#fcecea;
+  --study-radius:16px;--study-gap:16px;--study-width:1000px;
+  font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--study-canvas);color:var(--study-ink);
+}
+.study-learning main,.study-learning main.shell,.study-learning.study-embedded main,.study-learning.study-embedded .shell{
+  width:100%;max-width:var(--study-width);margin:0 auto;padding:24px 24px 48px!important;min-width:0;
+}
+.study-learning main h1{font-size:26px;line-height:1.35;letter-spacing:-.5px}
+.study-learning main h2{font-size:21px;line-height:1.4;letter-spacing:-.25px}
+.study-learning main h3{font-size:17px;line-height:1.5}
+.study-learning main p{overflow-wrap:anywhere}
+.study-learning main>section:not(.hero),.study-learning .panel{
+  background:var(--study-paper);border:1px solid var(--study-line);border-radius:var(--study-radius);
+  padding:20px!important;margin:0 0 var(--study-gap);box-shadow:0 4px 18px #273e2b08;min-width:0;
+}
+.study-learning .layout>.panel{margin:0}
+.study-learning .layout{grid-template-columns: minmax(0,1fr);gap:var(--study-gap)}
+.study-learning .layout>.side{order:2}
+.study-learning .layout>.side #modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.study-learning .layout>.side .module{border:0;padding:6px 0}
+.study-learning .hero,.study-learning .top{margin:0 0 var(--study-gap)}
+.study-learning.study-embedded main>header,.study-learning.study-embedded main>.hero{display:none!important}
+.study-learning.study-embedded[data-study-room="data"] .top,
+.study-learning.study-embedded[data-study-room="logic"] .top{display:flex!important;justify-content:flex-end}
+.study-learning.study-embedded .top .brand{display:none}
+.study-learning.study-embedded .top .actions{margin:0}
+.study-learning .metrics,.study-learning .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0 18px}
+.study-learning .metric:not(span),.study-learning .stat,.study-learning .stats>div{
+  background:#f6f8f3;border:1px solid var(--study-line);border-radius:12px;padding:12px;text-align:left;
+}
+.study-learning .metric strong,.study-learning .stat .num,.study-learning .stats b{font-size:25px;line-height:1.35;color:var(--study-accent);font-variant-numeric:tabular-nums}
+.study-learning .muted,.study-learning .sub,.study-learning small,.study-learning .note,.study-learning .notice,.study-learning .foot{
+  color:var(--study-muted);font-size:13px;line-height:1.65
+}
+.study-learning button,.study-learning select,.study-learning textarea{
+  font:inherit;border:1px solid var(--study-line);border-radius:10px;color:var(--study-ink);background:#fff;
+  padding:10px 14px;min-width:0;max-width:100%;
+}
+.study-learning button,.study-learning select{min-height:44px;font-size:14px;font-weight:650}
+.study-learning button:not(:disabled):hover{border-color:#81aa91;background:#f4f8f2}
+.study-learning button.primary,.study-learning button.study-submit{
+  background:var(--study-accent);color:white;border-color:var(--study-accent);font-weight:700
+}
+.study-learning button.primary:not(:disabled):hover,.study-learning button.study-submit:not(:disabled):hover{background:#1d4938;color:#fff}
+.study-learning button:disabled{cursor:default;opacity:.55}
+.study-learning button:focus-visible,.study-learning select:focus-visible,.study-learning textarea:focus-visible{outline:3px solid #81b59b;outline-offset:2px}
+.study-learning .row,.study-learning .toolbar,.study-learning .actions,.study-learning .tabs,.study-learning .controlbar{gap:8px}
+.study-learning .tag,.study-learning #position,.study-learning #label,.study-learning #meta{
+  display:inline-block;color:var(--study-muted);font-size:12px;line-height:1.5;background:#eef2eb;
+  border:1px solid var(--study-line);border-radius:7px;padding:4px 9px
+}
+.study-learning .progress,.study-learning .bar{height:7px;background:#e6ece2;border-radius:99px;margin:12px 0}
+.study-learning progress{width:100%;height:8px;accent-color:var(--study-accent)}
+.study-learning #stem,.study-learning .question,.study-learning #prompt,.study-learning #first{
+  font-size:17px;font-weight:400;line-height:1.9;overflow-wrap:anywhere;min-width:0;
+}
+.study-learning #prompt{background:#f7f9f4;border-radius:10px;padding:14px;margin:12px 0}
+.study-learning #question{font-weight:700}
+.study-learning .question-head{background:#f0f4ec;color:var(--study-ink)}
+.study-learning #opts,.study-learning .choices,.study-learning #options:not(.hide){
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0
+}
+.study-learning #opts[hidden],.study-learning #options.hide,.study-learning .hide{display:none!important}
+.study-learning button.opt,.study-learning button.option,.study-learning #options>button{
+  display:flex;width:100%;min-height:54px;margin:0;gap:12px;align-items:flex-start;text-align:left;
+  font-size:16px;font-weight:400;line-height:1.7;padding:12px 14px;border:1px solid var(--study-line);
+  background:white;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.study-learning button.opt .letter,.study-learning button.option .letter,.study-learning #options .letter{
+  display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;
+  border-radius:8px;background:#eef2eb;color:var(--study-accent);font-weight:750;font-size:14px;line-height:1;
+}
+.study-learning button.opt.selected,.study-learning button.option.selected,.study-learning #options>button.chosen{
+  border:1px solid var(--study-accent);box-shadow:inset 0 0 0 1px var(--study-accent);background:var(--study-tint);
+}
+.study-learning button.opt.correct,.study-learning button.option.good,.study-learning #options>button.correct{
+  opacity:1;background:var(--study-correct-bg);border:1px solid #6ba98a;color:var(--study-correct);
+}
+.study-learning button.opt.wrong,.study-learning button.option.bad,.study-learning #options>button.wrong{
+  opacity:1;background:var(--study-wrong-bg);border:1px solid #cb8a82;color:var(--study-wrong);
+}
+.study-learning button.opt:disabled,.study-learning button.option:disabled,.study-learning #options>button:disabled{opacity:1}
+.study-learning #analysis:not([hidden]),.study-learning .answer,.study-learning #feedback:not(.hide):not(:empty),.study-learning #essayResult:not(.hide){
+  border:1px solid var(--study-line);border-radius:14px;background:#f7f9f4;margin:20px 0 12px;padding:18px;overflow-wrap:anywhere;
+}
+.study-learning #analysis .answer-header,.study-learning .ex-step,.study-learning .step.core .quote{border-radius:10px}
+.study-learning #feedback img,.study-learning #opts img{max-width:100%;min-width:0;object-fit:contain}
+.study-learning button.option img{max-width:calc(100% - 42px);flex-shrink:1}
+.study-learning .sticky,.study-learning .controlbar,.study-learning .study-choice-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 0;margin:16px 0 0;border-top:1px solid var(--study-line);
+  background:#fff;position:static;
+}
+.study-learning .study-choice-actions[hidden]{display:none!important}
+.study-learning .study-choice-actions .primary,.study-learning #next,.study-learning #submit,.study-learning #check{
+  min-height:44px;flex:1 1 140px
+}
+.study-learning #feedback #next{display:block;width:100%;margin-top:14px}
+.study-learning #modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}
+.study-learning #modes button:first-child{background:var(--study-accent);color:white;border-color:var(--study-accent)}
+.study-learning .stagegrid{grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.study-learning .stagegrid div{background:#f6f8f3;border:1px solid var(--study-line)}
+.study-learning .table-scroll{max-width:100%;overflow:auto}
+.study-learning .data-grid{font-variant-numeric:tabular-nums}
+.study-learning textarea{width:100%;line-height:1.8;resize:vertical}
+.study-learning .study-choice-actions .study-choice-hint{color:var(--study-muted);font-size:12px}
+@media(max-width:600px){
+ .study-learning main,.study-learning main.shell,.study-learning.study-embedded main,.study-learning.study-embedded .shell{padding:12px 10px 32px!important}
+ .study-learning main>section:not(.hero),.study-learning .panel{padding:14px!important;border-radius:14px;margin-bottom:12px}
+ .study-learning .layout{gap:12px}
+ .study-learning .metrics,.study-learning .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .study-learning #stem,.study-learning .question,.study-learning #prompt,.study-learning #first{font-size:16px}
+ .study-learning button.opt,.study-learning button.option,.study-learning #options>button{font-size:15px;padding:10px;gap:9px}
+ .study-learning #analysis:not([hidden]),.study-learning .answer,.study-learning #feedback:not(.hide):not(:empty){padding:12px}
+ .study-learning .tabs button,.study-learning .toolbar select{flex:1 1 120px}
+ .study-learning .stagegrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .study-learning #modes{grid-template-columns:minmax(0,1fr)}
+}
