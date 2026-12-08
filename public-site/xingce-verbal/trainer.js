@@ -4,7 +4,7 @@ for(const q of LEGACY){q.annotation=LEGACY_ANNOTATIONS[q.id];if(!q.annotation)th
 const BANK=[...HUASHENG,...LEGACY,...MOCK39], by=new Map(BANK.map(q=>[q.id,q])), $=id=>document.getElementById(id), KEY="verbal-teach-v3";
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch{return null}};
 let state=read(KEY)||{version:3,records:{},history:[],active:null,last:null};if(!state.records||!Array.isArray(state.history))state={version:3,records:{},history:[],active:null,last:null};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};let session=null,choice=null,uncertain=false,started=0,carry=0,timer=null,current=null,locked=false,shown=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{alert("学习记录保存失败，请导出进度并检查浏览器存储空间。")}};let session=null,choice=null,uncertain=false,started=0,carry=0,timer=null,current=null,locked=false,shown=false;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");
 const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;return e};
 function screen(id){["home","exam","result","library"].forEach(k=>$(k).hidden=k!==id);window.scrollTo(0,0)}
@@ -35,7 +35,7 @@ function render(){stop();if(session.index>=session.ids.length){finish();return}c
 function syncChoice(){for(const b of $("opts").children){b.classList.toggle("selected",b.dataset.choice===choice);b.setAttribute("aria-pressed",String(b.dataset.choice===choice));}$("submit").disabled=!choice||locked}
 function select(v){if(locked||!shown||!"ABCD".includes(v))return;choice=v;syncChoice();saveDraft()}
 
-function submit(){if(locked||!choice||!shown)return;const q=current;const a={id:q.id,choice,ok:isCorrect(q,choice),seconds:Math.round(elapsed()*100)/100,thought:session.draft?.thought||"",uncertain,at:Date.now()};session.feedback=a;session.answers.push(a);session.draft=null;updateRecord(q,a);state.history.push(a);state.history=state.history.slice(-4000);state.active=session;save();showFeedback(a)}
+function submit(){if(locked||!choice||!shown)return;const q=current;const a={id:q.id,choice,key:q.ref,ok:isCorrect(q,choice),seconds:Math.round(elapsed()*100)/100,thought:session.draft?.thought||"",uncertain,at:Date.now()};session.feedback=a;session.answers.push(a);session.draft=null;updateRecord(q,a);state.history.push(a);state.active=session;save();showFeedback(a)}
 function explain(q,a){const root=el("div");const h=el("div",null,"answer-header"+(a.ok?"":" bad"));h.append(el("h2",a.ok?"答对了":"这题需要巩固"),el("p","你的选择 "+a.choice+" · 课程参考 "+q.ref+" · "+a.seconds.toFixed(1)+"秒"+(a.uncertain?" · 不确定":"")));if(q.accepted?.length>1)h.append(el("p","课堂讨论可接受："+q.accepted.join("、")+"（不是官方统一答案）","muted"));root.append(h,el("p","题型："+q.questionType,"tag"));
 const info=q.reviewed?q:q.annotation;
 root.append(el("h3","01 读设问与文段结构"),el("p",info.kind));const flow=el("div",null,"flow");info.parts.forEach((p,i)=>{if(i)flow.append(el("i","→"));flow.append(el("span",p[1]))});root.append(el("h3","02 逐句讲透","section-title"));info.parts.forEach((p,i)=>{const d=el("div",null,"step"+readingClass(p[1])),detail=el("div");detail.append(el("div",p[1],"role"),el("div",p[0],"quote"),el("p",p[2]));d.append(el("div",String(i+1),"stepnum"),detail);root.append(d)});
